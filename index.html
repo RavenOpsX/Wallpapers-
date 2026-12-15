@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise 💗</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffe0eb, #fff0f5);
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  color: #b83f70;
+}
+
+.card {
+  background: rgba(255,255,255,0.85);
+  padding: 35px 25px;
+  border-radius: 25px;
+  text-align: center;
+  width: 88%;
+  max-width: 390px;
+  box-shadow: 0 10px 40px #e8a9c455;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+p {
+  line-height: 1.8;
+  margin: 15px 0;
+  font-size: 16px;
+}
+
+button {
+  border: none;
+  background: #ed80aa;
+  color: white;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.07);
+  background: #dc6594;
+}
+
+#message {
+  display: none;
+  animation: appear 1s ease;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  font-size: 22px;
+  animation: float 7s linear infinite;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from {opacity: 0; transform: translateY(15px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div style="font-size:55px;">💗</div>
+
+  <h1>Hey, You!</h1>
+
+  <p>
+    I have a little something to tell you...
+    <br>
+    So, will you give me a moment?
+  </p>
+
+  <button onclick="reveal()">Open your surprise ♡</button>
+
+  <div id="message">
+    <p>
+      Okay, so here's the thing...
+      <br><br>
+      I don't really know how to put this into words,
+      but you have this little way of making
+      ordinary days feel a bit more special.
+      <br><br>
+      And I just wanted you to know that.
+      <br><br>
+      You're pretty wonderful. Don't forget that. 🌷
+    </p>
+
+    <h2>Stay smiling! ♡</h2>
+    <p style="font-size:13px;">— Someone who thinks you're special</p>
+  </div>
+</div>
+
+<script>
+function reveal() {
+  document.getElementById("message").style.display = "block";
+  document.querySelector("button").style.display = "none";
+}
+
+// Floating hearts
+const hearts = ["💗", "💕", "♡", "🌸", "💖"];
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = hearts[
+    Math.floor(Math.random() * hearts.length)
+  ];
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 9000);
+}, 600);
+</script>
+
+</body>
+</html>
